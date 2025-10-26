@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Comunitario de Reciclaje</title>
+    <!-- Carga de Tailwind CSS para diseño responsive y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Personalización de fuente y fondo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+            min-height: 100vh;
+        }
+        /* Estilo para el contenedor principal centrado en móviles */
+        #app-container {
+            max-width: 550px; 
+            margin: auto;
+            padding: 1rem;
+        }
+        .card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+    <!-- Configuración de Tailwind para usar el color primario verde -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#10b981', /* Emerald 500 */
+                        'secondary': '#059669', /* Emerald 600 */
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex flex-col items-center justify-start pt-8">
+
+    <div id="app-container">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl font-extrabold text-gray-800">♻️ Eco-Puntos Residentes</h1>
+            <p class="text-gray-500 mt-2">Registra tu aporte al reciclaje.</p>
+        </header>
+
+        <!-- Formulario de Registro -->
+        <form id="recycling-form" class="bg-white p-6 rounded-xl card space-y-4">
+            
+            <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">Datos del Residente</h2>
+
+            <!-- Nombre Completo -->
+            <div>
+                <label for="fullName" class="block text-sm font-medium text-gray-700">Nombre Completo del Residente</label>
+                <input type="text" id="fullName" required 
+                       class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary p-3 border" value="Nombre Ejemplo">
+            </div>
+
+            <!-- Torre y Apartamento -->
+            <div>
+                <label for="towerApartment" class="block text-sm font-medium text-gray-700">Torre y Apartamento</label>
+                <input type="text" id="towerApartment" required 
+                       class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary p-3 border" value="Torre 5, Apt 201">
+            </div>
+
+            <!-- Correo Electrónico -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                <input type="email" id="email" required 
+                       class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary p-3 border" value="ejemplo@correo.com">
+            </div>
+
+            <!-- Número de Contacto -->
+            <div>
+                <label for="contactNumber" class="block text-sm font-medium text-gray-700">Número de Contacto</label>
+                <input type="tel" id="contactNumber" required 
+                       class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary p-3 border" value="5551234567">
+            </div>
+
+            <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pt-4 pb-2">Detalles del Reciclaje</h2>
+
+            <!-- Residuo Sólido a Reciclar (Puntos: 10, 8, 5, 7) -->
+            <div>
+                <label for="material" class="block text-sm font-medium text-gray-700">Residuo Sólido a Reciclar</label>
+                <select id="material" required data-points="" 
+                        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary p-3 border bg-white">
+                    <option value="" disabled selected>Selecciona un material</option>
+                    <option value="Plástico" data-points="10">Plástico (10 puntos)</option>
+                    <option value="Vidrio" data-points="8">Vidrio (8 puntos)</option>
+                    <option value="Papel o cartón" data-points="5">Papel o cartón (5 puntos)</option>
+                    <option value="Metal" data-points="7">Metal (7 puntos)</option>
+                </select>
+            </div>
+
+            <!-- Volumen o Cantidad Reciclada (Puntos: 1, 3, 5) -->
+            <div>
+                <label for="volume" class="block text-sm font-medium text-gray-700">Volumen o Cantidad Reciclada</label>
+                <select id="volume" required data-points="" 
+                        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary p-3 border bg-white">
+                    <option value="" disabled selected>Selecciona un volumen</option>
+                    <option value="1 bolsa pequeña" data-points="1">1 bolsa pequeña (+1 punto adicional)</option>
+                    <option value="1 bolsa mediana" data-points="3">1 bolsa mediana (+3 puntos adicionales)</option>
+                    <option value="1 bolsa grande" data-points="5">1 bolsa grande (+5 puntos adicionales)</option>
+                </select>
+            </div>
+
+            <!-- Foto de Evidencia -->
+            <div>
+                <label for="evidencePhoto" class="block text-sm font-medium text-gray-700">Foto de Evidencia (Máx. 1GB)</label>
+                <input type="file" id="evidencePhoto" accept="image/*" 
+                       class="mt-1 block w-full text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-secondary">
+                <p class="text-xs text-gray-500 mt-1">El archivo se guarda como referencia. Para la validación, el administrador usará la hoja de control.</p>
+            </div>
+            
+            <!-- Botón para Generar Eco-Tip con Gemini -->
+            <button type="button" id="generate-tip-button" 
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-md text-sm font-medium text-primary bg-green-50 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150 ease-in-out">
+                ✨ Generar Eco-Tip Personalizado (IA)
+            </button>
+            
+            <!-- Contenedor del Eco-Tip -->
+            <div id="tip-output" class="p-4 bg-gray-50 border border-gray-200 rounded-lg text-sm hidden">
+                <p class="font-bold text-gray-700 mb-1 flex items-center">
+                    <svg class="w-4 h-4 mr-2 text-primary" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l3 3a1 1 0 001.414-1.414L11 9.586V6z" clip-rule="evenodd"></path></svg>
+                    Eco-Tip de Gemini:
+                </p>
+                <div id="tip-text" class="text-gray-600 italic"></div>
+                <div id="tip-sources" class="mt-2 text-xs text-gray-400"></div>
+            </div>
+
+            <!-- Mensaje de Puntaje Parcial -->
+            <div id="score-message" class="p-3 bg-blue-100 border border-blue-300 text-blue-800 rounded-lg text-sm hidden" role="alert">
+                <!-- El mensaje de puntaje se insertará aquí después del envío -->
+            </div>
+
+            <!-- Botón de Envío -->
+            <button type="submit" id="submit-button" 
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-medium text-white bg-primary hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out">
+                Enviar Registro
+            </button>
+            
+            <!-- Mensaje de Agradecimiento/Éxito (Inicialmente oculto) -->
+            <div id="success-message" class="text-center p-6 bg-green-100 border border-green-400 text-green-700 rounded-lg hidden">
+                <h3 class="text-xl font-bold">¡Gracias por participar! 🎉</h3>
+                <p class="mt-2 text-base">Tu registro ha sido enviado al control de validación.</p>
+            </div>
+        </form>
+
+        <!-- Sección de Acceso de Administrador -->
+        <div class="mt-8 p-6 bg-red-50 border border-red-200 rounded-xl card">
+            <h3 class="text-xl font-bold text-red-800 mb-3 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 8a6 6 0 01-2.905 5.228l-2.003 2.003a3.5 3.5 0 01-4.95 0l-2.003-2.003A6 6 0 012 8c0-3.314 2.686-6 6-6s6 2.686 6 6zM8 10a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                Acceso de Administrador (Control Exclusivo)
+            </h3>
+            <p class="text-sm text-red-700 mb-3">Introduce la clave de acceso para descargar el archivo de control centralizado (CSV/Excel).</p>
+
+            <!-- Campo de Clave de Admin -->
+            <div>
+                <label for="adminEmail" class="block text-sm font-medium text-red-700">Email de Acceso (Solo Admin)</label>
+                <input type="email" id="adminEmail" placeholder="ejemplo.admin@control.com"
+                       class="mt-1 block w-full rounded-lg border-red-300 shadow-sm focus:border-red-500 focus:ring-red-500 p-3 border">
+            </div>
+
+            <!-- Botón de Exportación CSV -->
+            <button id="export-csv-button" disabled
+                    class="mt-4 w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-md text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transition duration-150 ease-in-out disabled:opacity-50">
+                ⬇️ Exportar Archivo de Control (CSV)
+            </button>
+            <p id="export-status" class="text-xs text-red-600 mt-2 text-center"></p>
+        </div>
+
+
+        <!-- Modal de Carga/Error (oculto) -->
+        <div id="loading-modal" class="fixed inset-0 bg-gray-600 bg-opacity-75 z-50 flex items-center justify-center hidden">
+            <div class="bg-white p-6 rounded-lg shadow-2xl flex flex-col items-center">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-4 border-primary"></div>
+                <p id="loading-text" class="mt-3 text-gray-700 font-semibold">Procesando...</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Script de Firebase, Gemini y Lógica de la Aplicación -->
+    <script type="module">
+        // Importaciones de Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, collection, setDoc, setLogLevel, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Establecer nivel de log para depuración de Firestore
+        setLogLevel('Debug');
+        
+        // --- CONSTANTES DE CONFIGURACIÓN ---
+        // Clave de Acceso de Administrador simulada (sólo para la interfaz de la app)
+        const ADMIN_ACCESS_EMAIL = "admin@control.com"; 
+        // Nombre de la colección pública donde se guardan TODOS los registros para el administrador
+        const PUBLIC_COLLECTION_PATH = "admin_recycling_records"; 
+
+        // Variables Globales de Canvas (MANDATORIAS)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Configuración de la API de Gemini
+        const GEMINI_MODEL_TEXT = "gemini-2.5-flash-preview-09-2025";
+        const API_KEY = "";
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_TEXT}:generateContent?key=${API_KEY}`;
+        
+        let db, auth, userId = null;
+
+        // Elementos UI
+        const form = document.getElementById('recycling-form');
+        const scoreMessage = document.getElementById('score-message');
+        const successMessage = document.getElementById('success-message');
+        const loadingModal = document.getElementById('loading-modal');
+        const loadingText = document.getElementById('loading-text');
+        const generateTipButton = document.getElementById('generate-tip-button');
+        const exportCsvButton = document.getElementById('export-csv-button');
+        const exportStatus = document.getElementById('export-status');
+        const adminEmailInput = document.getElementById('adminEmail');
+        const tipOutput = document.getElementById('tip-output');
+        const tipText = document.getElementById('tip-text');
+        const tipSources = document.getElementById('tip-sources');
+
+        /**
+         * Inicializa Firebase y autentica al usuario.
+         */
+        async function initializeFirebase() {
+            try {
+                if (Object.keys(firebaseConfig).length === 0) {
+                    console.error("Firebase config is missing.");
+                    return;
+                }
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        exportStatus.textContent = "Listo. Introduce el Email de Admin para descargar.";
+                        exportCsvButton.disabled = false;
+                    } else {
+                        console.error("User is not signed in.");
+                        exportStatus.textContent = "Error de autenticación. No se puede acceder al control.";
+                        exportCsvButton.disabled = true;
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+                document.getElementById('submit-button').disabled = true;
+                document.getElementById('submit-button').textContent = "Error de Inicialización";
+            }
+        }
+
+        /**
+         * Calcula el puntaje total basado en las selecciones.
+         */
+        function calculateScore() {
+            const materialSelect = document.getElementById('material');
+            const volumeSelect = document.getElementById('volume');
+            
+            const materialOption = materialSelect.options[materialSelect.selectedIndex];
+            const volumeOption = volumeSelect.options[volumeSelect.selectedIndex];
+
+            const materialPoints = parseInt(materialOption.getAttribute('data-points') || '0', 10);
+            const volumePoints = parseInt(volumeOption.getAttribute('data-points') || '0', 10);
+
+            return materialPoints + volumePoints;
+        }
+
+        /**
+         * Llama a la API de Gemini para generar un consejo ecológico.
+         */
+        async function generateEcoTip() {
+            const material = document.getElementById('material').value;
+            const volume = document.getElementById('volume').value;
+            let residentName = document.getElementById('fullName').value;
+
+            if (!material || !volume) {
+                tipOutput.classList.remove('hidden');
+                tipText.textContent = "Por favor, selecciona el material y el volumen primero para generar tu Eco-Tip personalizado.";
+                tipSources.innerHTML = "";
+                return;
+            }
+            
+            residentName = residentName.split(' ')[0] || 'Residente';
+
+            loadingText.textContent = "Generando Eco-Tip...";
+            loadingModal.classList.remove('hidden');
+            tipOutput.classList.add('hidden');
+            
+            const systemInstruction = `Eres un asistente de sostenibilidad comunitario amigable y entusiasta. Tu objetivo es generar una pequeña y personalizada "Eco-Tip" o un mensaje de felicitación para un residente que acaba de reciclar. Mantén el tono positivo, inspirador y el mensaje conciso (máximo 40 palabras). Responde en español.`;
+
+            const userQuery = `El residente ${residentName} ha reciclado ${material} en una cantidad de ${volume}. Basado en esto, genera una frase de agradecimiento y una "Eco-Tip" relevante sobre la importancia de reciclar ese material.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                tools: [{ "google_search": {} }], 
+            };
+            
+            const MAX_RETRIES = 5;
+            let delay = 1000;
+            
+            for (let i = 0; i < MAX_RETRIES; i++) {
+                try {
+                    const response = await fetch(GEMINI_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API response status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        const text = candidate.content.parts[0].text;
+                        let sources = [];
+                        const groundingMetadata = candidate.groundingMetadata;
+
+                        if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attribution => ({
+                                    uri: attribution.web?.uri,
+                                    title: attribution.web?.title,
+                                }))
+                                .filter(source => source.uri && source.title);
+                        }
+
+                        tipText.textContent = text;
+                        tipSources.innerHTML = sources.length > 0 ? 
+                            'Fuentes: ' + sources.map((s, index) => 
+                                `<a href="${s.uri}" target="_blank" class="underline text-blue-500 hover:text-blue-700">${s.title}</a>`
+                            ).join(' | ') : 'Sin fuentes citadas.';
+                            
+                        tipOutput.classList.remove('hidden');
+                        break;
+                    } else {
+                        throw new Error("Respuesta de Gemini vacía o inesperada.");
+                    }
+                } catch (error) {
+                    console.error(`Attempt ${i + 1} failed:`, error);
+                    if (i < MAX_RETRIES - 1) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    } else {
+                        tipOutput.classList.remove('hidden');
+                        tipText.textContent = `Lo sentimos, ${residentName}. No pudimos generar un Eco-Tip. Intenta más tarde.`;
+                        tipSources.innerHTML = "";
+              
